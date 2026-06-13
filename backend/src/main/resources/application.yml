@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: astrologer-crm-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/astrologer_crm?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:astrologer-crm-super-secret-key-change-me-123456789}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
